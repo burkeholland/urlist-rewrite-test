@@ -1,5 +1,6 @@
 @using BlazorApp.Shared
 @inject HttpClient Http
+@inject IJSRuntime JS
 @inject StateContainer StateContainer
 
 <form method="post" @formname="newlinkform" @onsubmit="OnSubmit" class="mb-6">
@@ -40,19 +41,7 @@
 
     private bool ValidateUrl(string? url)
     {
-        if (string.IsNullOrWhiteSpace(url))
-        {
-            return false;
-        }
-
-        if (!url.StartsWith("http://") && !url.StartsWith("https://"))
-        {
-            url = "http://" + url;
-        }
-
-        return Uri.TryCreate(url, UriKind.Absolute, out Uri? uriResult)
-          && (uriResult.Scheme == Uri.UriSchemeHttp
-          || uriResult.Scheme == Uri.UriSchemeHttps) && uriResult.Host.Replace("www.", "").Split('.').Count() > 1 && uriResult.HostNameType == UriHostNameType.Dns && uriResult.Host.Length > uriResult.Host.LastIndexOf(".") + 1;
+        return ((IJSInProcessRuntime)JS).Invoke<bool>("urlist.validateUrl", url);
     }
 
     private async Task GetOpenGraphInfoForLink(Link link)

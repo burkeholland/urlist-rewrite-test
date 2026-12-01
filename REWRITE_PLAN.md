@@ -15,7 +15,7 @@ Order: pure logic first, then pieces that use only earlier pieces, then startup 
   - Depends on: nothing.
   - Does: defines `Link`, `LinkBundle`, `ClientPrincipal` types with the same JSON property names, plus factories that match the C# defaults (new GUID id, empty links list).
   - E2E: none directly; covered through every test that sends or reads a list.
-- [ ] **1.2 Link URL validation**
+- [x] **1.2 Link URL validation**
   - Files: `Client/Shared/NewLink.razor` (`ValidateUrl`).
   - Depends on: nothing.
   - Does: decides if text typed in the "new link" box is a valid web URL (adds `http://` if missing; needs a DNS host with a dot and a non-empty last label).
