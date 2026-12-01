@@ -17,3 +17,10 @@ The work is split into small pieces in `REWRITE_PLAN.md`. TypeScript code lives 
 ## Focused checks
 
 From `Client/ts/`: `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`. Run the e2e tests that `REWRITE_PLAN.md` lists for the piece; CI runs the full suite.
+
+## Decisions from a person
+
+- How C# calls TypeScript: bundle `Client/ts/src/index.ts` with esbuild as an IIFE with the global name `urlist`, and write it to `Client/wwwroot/js/app/urlist.js` (git-ignored, built by the existing `BuildTypeScript` target). Load it in `Client/wwwroot/index.html` with a plain `<script>` tag before `blazor.webassembly.js`. The first piece that needs it adds this; later pieces reuse it.
+- Call it from C# with `IJSInProcessRuntime` (inject `IJSRuntime` and cast), for example `((IJSInProcessRuntime)JS).Invoke<bool>("urlist.validateUrl", url)`, so synchronous C# methods stay synchronous. Use `InvokeAsync` only where the C# was already async.
+- Adding that one script tag to `index.html` and changing the build config for it is allowed in any piece. The rest of `index.html` stays person-led.
+- Parity: match .NET behavior for normal web input and every case the e2e tests cover. Don't chase exotic `Uri` edge cases (IPv6, unicode hosts); list known differences in the pull request.
