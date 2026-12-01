@@ -350,3 +350,4 @@ e2e/test-results/
 e2e/playwright-report/
 out/
 Client/ts/dist/
+Client/wwwroot/js/app/
