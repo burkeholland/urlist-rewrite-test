@@ -17,6 +17,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Install TypeScript tools
+        working-directory: Client/ts
+        run: npm ci
+      - name: Check the TypeScript
+        working-directory: Client/ts
+        run: npm run typecheck && npm run lint && npm test
+      - name: Build the TypeScript
+        working-directory: Client/ts
+        run: npm run build
       - name: Build the client
         run: dotnet publish Client -c Release -o out
       - name: Install test tools
