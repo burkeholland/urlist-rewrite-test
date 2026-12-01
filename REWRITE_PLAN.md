@@ -20,7 +20,7 @@ Order: pure logic first, then pieces that use only earlier pieces, then startup 
   - Depends on: nothing.
   - Does: decides if text typed in the "new link" box is a valid web URL (adds `http://` if missing; needs a DNS host with a dot and a non-empty last label).
   - E2E: "home page › rejects … as a link", "home page › accepts … and starts a new list".
-- [ ] **1.3 Vanity URL character check**
+- [x] **1.3 Vanity URL character check**
   - Files: `Client/Shared/LinkBundleDetails.razor` (`ValidateVanityUrl`, character test only).
   - Depends on: nothing.
   - Does: allows only letters, digits and dashes; returns the error text otherwise.
