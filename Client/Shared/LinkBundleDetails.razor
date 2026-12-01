@@ -5,6 +5,7 @@
 @inject StateContainer StateContainer
 @inject HttpClient Http
 @inject NavigationManager NavigationManager
+@inject IJSRuntime JS
 
 @implements IDisposable
 
@@ -82,12 +83,13 @@
 
         if (String.IsNullOrEmpty(vanityUrl)) return;
 
-        // Ensure the vanity url contains only letters, numbers, and dashes without using regex
-        if (vanityUrl.Any(c => !char.IsLetterOrDigit(c) && c != '-'))
+        // Ensure the vanity url contains only letters, numbers, and dashes
+        var characterError = ((IJSInProcessRuntime)JS).Invoke<string?>("urlist.validateVanityUrlCharacters", vanityUrl);
+        if (characterError != null)
         {
-            // if the data annotations validation fails, no need to check if the vanity url is taken
+            // if the character check fails, no need to check if the vanity url is taken
             listIsValid = false;
-            validationErrorMessage = "Vanity URLs can only contain letters, numbers, and dashes.";
+            validationErrorMessage = characterError;
             return;
         }
 
