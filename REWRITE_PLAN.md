@@ -10,7 +10,7 @@ Order: pure logic first, then pieces that use only earlier pieces, then startup 
 
 ## 1. Pure logic (no I/O, no shared state)
 
-- [ ] **1.1 Data model types**
+- [x] **1.1 Data model types**
   - Files: `Client/ts/src/models.ts` (new). Mirrors `Shared/Link.cs`, `Shared/LinkBundle.cs`, `Shared/ClientPrincipal.cs`, `Shared/ClientPrincipalWrapper.cs` (read-only reference; not changed).
   - Depends on: nothing.
   - Does: defines `Link`, `LinkBundle`, `ClientPrincipal` types with the same JSON property names, plus factories that match the C# defaults (new GUID id, empty links list).
