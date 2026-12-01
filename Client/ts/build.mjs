@@ -1,11 +1,12 @@
 import { build } from 'esbuild';
 
-// Bundle stays in ts/dist (git-ignored) until a piece needs it served from wwwroot.
+// IIFE with global name `urlist`, loaded by Client/wwwroot/index.html and called from C# via JS interop.
 await build({
   entryPoints: ['src/index.ts'],
-  outfile: 'dist/index.js',
+  outfile: '../wwwroot/js/app/urlist.js',
   bundle: true,
-  format: 'esm',
+  format: 'iife',
+  globalName: 'urlist',
   target: 'es2022',
   sourcemap: true,
   logLevel: 'info',
