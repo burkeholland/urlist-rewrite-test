@@ -36,4 +36,15 @@
     <None Include="D:\Users\Jon\Documents\GitHub\BlazorSWA\Client\.editorconfig" />
   </ItemGroup>
 
+  <PropertyGroup>
+    <TsDir>$(MSBuildProjectDirectory)/ts</TsDir>
+  </PropertyGroup>
+
+  <!-- Typechecks and builds the TypeScript before the client is compiled. -->
+  <Target Name="BuildTypeScript" BeforeTargets="BeforeBuild">
+    <Exec Command="npm ci" WorkingDirectory="$(TsDir)" Condition="!Exists('$(TsDir)/node_modules')" />
+    <Exec Command="npm run typecheck" WorkingDirectory="$(TsDir)" />
+    <Exec Command="npm run build" WorkingDirectory="$(TsDir)" />
+  </Target>
+
 </Project>
