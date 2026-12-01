@@ -1,2 +1,2 @@
 // Entry point for the TypeScript rewrite. Each rewritten piece is exported from here.
-export {};
+export * from './models';
