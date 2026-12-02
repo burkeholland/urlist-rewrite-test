@@ -71,8 +71,7 @@
 
     bool PublishEnabled(bool valid)
     {
-        if (valid && StateContainer.LinkBundle.Links.Count > 0) return true;
-        return false;
+        return ((IJSInProcessRuntime)JS).Invoke<bool>("urlist.publishEnabled", valid, StateContainer.LinkBundle.Links.Count);
     }
 
     private void ValidateVanityUrl(ChangeEventArgs e)

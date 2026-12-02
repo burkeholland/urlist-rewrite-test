@@ -2,3 +2,4 @@
 export * from './models';
 export * from './validateUrl';
 export * from './vanityUrl';
+export * from './publishEnabled';

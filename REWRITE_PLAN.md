@@ -45,7 +45,7 @@ Order: pure logic first, then pieces that use only earlier pieces, then startup 
   - Depends on: nothing.
   - Does: allows only letters, digits and dashes; returns the error text otherwise.
   - E2E: "building a list › checks the vanity URL characters and whether it is taken".
-- [ ] **1.4 Publish-enabled rule**
+- [x] **1.4 Publish-enabled rule**
   - Files: `Client/Shared/LinkBundleDetails.razor` (`PublishEnabled`).
   - Depends on: nothing.
   - Does: publish is allowed only when the vanity is valid and the list has at least one link.
