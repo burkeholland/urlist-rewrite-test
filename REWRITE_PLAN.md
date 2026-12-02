@@ -50,7 +50,7 @@ Order: pure logic first, then pieces that use only earlier pieces, then startup 
   - Depends on: nothing.
   - Does: publish is allowed only when the vanity is valid and the list has at least one link.
   - E2E: "building a list › asks anonymous users to log in before publishing", "signed-in user › publishes a list and lands on its public page".
-- [ ] **1.5 Protocol-relative link helper**
+- [x] **1.5 Protocol-relative link helper**
   - Files: `Client/Shared/LinkBundleItem.razor` (`GetUrlWithProtocol`).
   - Depends on: nothing.
   - Does: prefixes `//` to links without `http://` or `https://`.
