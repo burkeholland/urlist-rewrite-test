@@ -1,5 +1,6 @@
 @using BlazorApp.Shared
 @inject NavigationManager NavigationManager
+@inject IJSRuntime JS
 
 <div class="link-outer">
   <div class="link-wrapper">
@@ -52,12 +53,6 @@
 
   private string GetUrlWithProtocol(string url)
   {
-    // determine if the url is missing the protocol
-    if (!url.StartsWith("http://") && !url.StartsWith("https://"))
-    {
-      // add a relative protocol
-      return url = "//" + url;
-    }
-    else return url;
+    return ((IJSInProcessRuntime)JS).Invoke<string>("urlist.urlWithProtocol", url);
   }
 }
