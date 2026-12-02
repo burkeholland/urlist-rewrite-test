@@ -23,6 +23,7 @@ Every rewrite run follows these rules.
 - Call it from C# with `IJSInProcessRuntime` (inject `IJSRuntime` and cast), for example `((IJSInProcessRuntime)JS).Invoke<bool>("urlist.validateUrl", url)`, so synchronous C# methods stay synchronous. Use `InvokeAsync` only where the C# was already async.
 - Adding that one script tag to `index.html` and changing the build config for it is allowed in any piece. The rest of `index.html` stays person-led.
 - Parity: match .NET behavior for normal web input and every case the e2e tests cover. Don't chase exotic `Uri` edge cases (IPv6, unicode hosts); list known differences in the pull request.
+- For piece 1.5, preserve the current C# behavior, including prefixing `//` to `ftp://` links; implement it as `urlWithProtocol` in `Client/ts/src/links.ts.
 
 E2E tests are in `e2e/tests/urlist.spec.ts`. Names below are the test titles.
 
@@ -50,7 +51,7 @@ Order: pure logic first, then pieces that use only earlier pieces, then startup 
   - Depends on: nothing.
   - Does: publish is allowed only when the vanity is valid and the list has at least one link.
   - E2E: "building a list › asks anonymous users to log in before publishing", "signed-in user › publishes a list and lands on its public page".
-- [ ] **1.5 Protocol-relative link helper**
+- [x] **1.5 Protocol-relative link helper**
   - Files: `Client/Shared/LinkBundleItem.razor` (`GetUrlWithProtocol`).
   - Depends on: nothing.
   - Does: prefixes `//` to links without `http://` or `https://`.
